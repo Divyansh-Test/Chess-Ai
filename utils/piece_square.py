@@ -1,3 +1,5 @@
+
+import chess
 mg_pawn_table_white = [
     0, 0, 0, 0, 0, 0, 0, 0,
     98, 134, 61, 95, 68, 126, 34, -11,
@@ -161,4 +163,22 @@ positions = (
 
 
 def position_score(board):
-    pass
+    
+    black_score=0
+    white_score=0
+    for i in range(64):
+        score=0
+        pos=positions[i]
+        piece=board.piece_at(chess.parse_square(pos))
+        if piece:
+            score+=piece_square_tables[str(piece)][i]
+        if str(piece).islower():
+            black_score+=score
+        else:
+            white_score+=score
+
+    return white_score,black_score
+
+if __name__=="__main__":
+    board=chess.Board()
+    position_score(board)
