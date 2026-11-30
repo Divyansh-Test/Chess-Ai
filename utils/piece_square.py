@@ -182,3 +182,5 @@ def position_score(board):
 if __name__=="__main__":
     board=chess.Board()
     position_score(board)
+
+#Change here that it is go with white or black.
