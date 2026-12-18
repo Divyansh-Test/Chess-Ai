@@ -24,18 +24,18 @@ while mov != "q" and not check_victory_main(board):
         #      print("This is the move generated",mov)
         # else:
         #      mov=input("Enter the move")
-        mov=get_move(board,white)
+        mov=get_move(board,4,white)
         print("Mov is:",mov)
             
         white=not(white)
         board.push_uci(str(mov))
         print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++" \
         "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-        print("\r", board)
-        print(f"Score using Materiall is:{material_score(board)}")
-        print(f"Score using Table is:\n\tWhite->{piece_square(board)[0]} \n\t Black->{piece_square(board)[1]}")
+        # print("\r", board)
+        # print(f"Score using Materiall is:{material_score(board)}")
+        # print(f"Score using Table is:\n\tWhite->{piece_square(board)[0]} \n\t Black->{piece_square(board)[1]}")
                 
-        time.sleep(0.05)
+        # time.sleep(0.05)
         
     # except:
         # print("Wrong Move")
