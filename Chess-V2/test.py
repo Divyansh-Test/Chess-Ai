@@ -24,7 +24,7 @@ while mov != "q" and not check_victory_main(board):
         #      print("This is the move generated",mov)
         # else:
         #      mov=input("Enter the move")
-        mov=get_move(board,4,white)
+        mov=get_move(board,6,white)
         print("Mov is:",mov)
             
         white=not(white)

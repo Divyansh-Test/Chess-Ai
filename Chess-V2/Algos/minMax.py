@@ -7,14 +7,14 @@ black_best_move = None
 nodes = 0
 
 
-def alpha_beta(board, depth, alpha, beta, maximizing_player, original_depth):
+def alpha_beta(board, depth, alpha, beta, maximizing_player, original_depth,move):
     global nodes
     global white_best_move, black_best_move
 
     nodes += 1
 
     if depth == 0 or check_victory(board):
-        return evaluvate_final_score(board, maximizing_player)
+        return evaluvate_final_score(board, maximizing_player,move)
 
     if maximizing_player:
         max_eval = float("-inf")
@@ -22,7 +22,7 @@ def alpha_beta(board, depth, alpha, beta, maximizing_player, original_depth):
         for move in board.legal_moves:
             board.push(move)
             eval_val = alpha_beta(
-                board, depth - 1, alpha, beta, False, original_depth
+                board, depth - 1, alpha, beta, False, original_depth,move
             )
             board.pop()
 
@@ -45,7 +45,7 @@ def alpha_beta(board, depth, alpha, beta, maximizing_player, original_depth):
         for move in board.legal_moves:
             board.push(move)
             eval_val = alpha_beta(
-                board, depth - 1, alpha, beta, True, original_depth
+                board, depth - 1, alpha, beta, True, original_depth,move
             )
             board.pop()
 
@@ -70,7 +70,7 @@ def minimax(board, depth, alpha, beta, maximizing_player):
     black_best_move = None
     nodes = 0
 
-    alpha_beta(board, depth, alpha, beta, maximizing_player, depth)
+    alpha_beta(board, depth, alpha, beta, maximizing_player, depth,move=None)
 
     print(f"Total no. of Nodes Visited: {nodes}")
 

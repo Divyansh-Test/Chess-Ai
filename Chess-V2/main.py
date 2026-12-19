@@ -59,7 +59,7 @@ def handle_go(parts):
         return
 
     try:
-        move = get_move(board,4,board.turn == chess.WHITE)
+        move = get_move(board,5,board.turn == chess.WHITE)
     except Exception:
         move = None
 
